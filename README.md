@@ -13,3 +13,6 @@ I then plotted average number of reviews to determine whether more recent public
 <img width="400" height="250" alt="Avg reviews per year for f vs nf" src="https://github.com/user-attachments/assets/6af142e3-42b2-4ebd-bedb-b64c94b99c26" />
 
 Interestingly, both the average number of reviews and average ratings increased with time, which is unexpected as books published in 2009 should have amassed more reviews than those published in 2019.
+
+Notes:
+I plotted the average rating graphs beginning at 4 (out of 5) as this is an analysis of the averages, however the lowest rated book was 3.3/5

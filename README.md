@@ -1,4 +1,4 @@
-An analysis of the top 50 bestsellers on Amazon per year between 2009 and 2019.
+An analysis of the top 50 bestsellers on Amazon between 2009 and 2019 using Pandas and Matplotlib.
 The plot below shows average rating per year across both fiction and non fiction:
 
 <img width="400" height="250" alt="Avg rating per year all" src="https://github.com/user-attachments/assets/fd55078f-48e6-4c19-8c49-ce6f0ff1ed08" />

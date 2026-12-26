@@ -1,0 +1,108 @@
+import pandas as pd
+from matplotlib import pyplot as plt
+
+df = pd.read_csv('bestsellers.csv')
+
+#data cleaning & prep
+df = df.drop_duplicates() #inplace changes original df
+df = df.rename(columns = {"Name":"Title", "Year":"Publication Year", "User Rating":"Rating"})
+print(df.columns)
+df['Price'] = df['Price'].astype(float) #converts price to decimal number
+
+################################################################################
+#ANALYSIS
+
+#Top 5 most published authers
+author_counts = df['Author'].value_counts()
+print(author_counts.head(5))
+
+#Top 5 authors
+avg_rating_by_author = df.groupby('Author')['Rating'].mean()
+avg_rating_by_author = avg_rating_by_author.sort_values(ascending=False)
+print(avg_rating_by_author.head(5))
+
+#Top 10 rated books
+top_rated_books = df[['Title','Rating']]
+top_rated_books = top_rated_books.sort_values(by='Rating', ascending=False)
+top_rated_books_nodupes = top_rated_books.drop_duplicates('Title')
+print(top_rated_books_nodupes.head(10))
+
+#Top 10 most reviewed books
+most_reviewed_books = df[['Title','Reviews']]
+most_reviewed_books = most_reviewed_books.sort_values(by='Reviews', ascending=False)
+most_reviewed_books = most_reviewed_books.drop_duplicates('Title')
+print(most_reviewed_books.head(10))
+
+#Avg rating per genre
+avg_rating_by_genre = df.groupby('Genre')['Rating'].mean()
+print(avg_rating_by_genre)
+
+
+################################################################################
+#ANALYSIS FICTION VS NON FICTION RATINGS
+
+#Avg rating per year
+avg_rating_per_year = df.groupby('Publication Year')['Rating'].mean()
+print(avg_rating_per_year)
+#Plot
+rating_incr_10y = (avg_rating_per_year.values[-1] - avg_rating_per_year.values[0])*100
+plt.plot(avg_rating_per_year.index, avg_rating_per_year.values)
+plt.xlabel('Publication Year')
+plt.ylabel('Average Rating')
+plt.ylim(bottom=4, top=5)
+plt.title(f"{rating_incr_10y:.1f}% increase in average rating from {avg_rating_per_year.index[0]} to {avg_rating_per_year.index[-1]}")
+#plt.savefig("Avg rating per year f&nf.jpg")
+#Avg number of reviews per year for fiction
+fiction_books = df[df['Genre'] == 'Fiction']
+avg_reviews_per_year_f = fiction_books.groupby('Publication Year')['Reviews'].mean()
+print(avg_reviews_per_year_f)
+
+#Avg rating per year for fiction
+avg_rating_per_year_f = fiction_books.groupby('Publication Year')['Rating'].mean()
+print(avg_rating_per_year_f)
+
+#Avg rating per year for NON-fiction
+nonfiction_books = df[df['Genre'] == 'Non Fiction']
+avg_rating_per_year_nf = nonfiction_books.groupby('Publication Year')['Rating'].mean()
+print(avg_rating_per_year_nf)
+
+#Plot bar chart w 2 legends
+plt.plot(avg_rating_per_year_f.index, avg_rating_per_year_f.values, label='Fiction')
+plt.plot(avg_rating_per_year_nf.index, avg_rating_per_year_nf.values, label='Non Fiction')
+plt.xlabel('Publication Year')
+plt.ylabel('Average Rating')
+plt.ylim(bottom=4, top=5)
+plt.legend(loc='upper left') #Positioning the legend
+plt.title('Ratings for Non Fiction more critical & 2012 harshest year for Fiction')
+#plt.savefig('Avg ratings per year for f vs nf')
+
+
+################################################################################
+#ANALYSIS FICTION VS NON FICTION REVIEWS
+
+#Avg number of reviews per year for NON-fiction
+nonfiction_books = df[df['Genre'] == 'Non Fiction']
+avg_reviews_per_year_nf = nonfiction_books.groupby('Publication Year')['Reviews'].mean()
+print(avg_reviews_per_year_nf)
+
+#Plot bar chart w 2 legends
+plt.plot(avg_reviews_per_year_f.index, avg_reviews_per_year_f.values, label='Fiction')
+plt.plot(avg_reviews_per_year_nf.index, avg_reviews_per_year_nf.values, label='Non Fiction')
+plt.xlabel('Publication Year')
+plt.ylabel('Average Number of Reviews')
+plt.ylim(bottom=0, top=25000)
+plt.legend(loc='upper left') #Positioning the legend
+plt.title('Fiction most reviewed in 2015, reviews on Non Fiction rising steadily')
+#plt.savefig("Avg number of reviews per year for fiction vs non.jpg")
+
+
+'''
+#Distribution of price and ratings
+plt.scatter(nonfiction_books['Rating'],nonfiction_books['Price'])
+plt.scatter(fiction_books['Rating'],fiction_books['Price'])
+plt.xlabel('Rating')
+plt.ylabel('Price')
+plt.legend(loc='upper left') #Positioning the legend
+plt.title('')
+'''
+
